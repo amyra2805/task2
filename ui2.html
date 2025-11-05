@@ -1,0 +1,640 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+  <head> 
+    <meta charset="UTF-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+    <title>Dashboard</title> 
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/> 
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
+  </head> 
+
+  <style>
+    #closeBtn {
+      position: absolute;
+      top: 25px;
+      right: 20px;
+    }
+  </style>
+
+  <body class="bg-gray-100 min-h-screen flex overflow-x-hidden">
+
+    <!--sidebar-->
+<div id="sidebar" class="fixed top-0 left-0 bottom-0 w-56 bg-white border-r border-gray-300 text-gray-800 flex flex-col justify-between shadow-md z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto">
+      <div class="p-4 relative">
+        <img src="icon.jpg" alt="icon" width="60" height="70" class="mb-3"/>
+        <button id="closeBtn" class="md:hidden text-gray-700 text-2xl">&times;</button>
+        <p class="text-gray-500 text-sm mb-4">MAIN MENU</p>
+
+        <nav class="flex flex-col space-y-1">
+          <a href="#home" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700">
+            <i class="bi bi-columns-gap text-gray-400 hover:text-teal-700"></i>CRM Overview
+          </a>
+          <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teap-700">
+            <i class="bi bi-person-rolodex text-gray-400"></i>Contact List
+          </a>
+          <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700">
+            <i class="bi bi-activity text-gray-400"></i> Activities
+          </a>
+          <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700">
+            <i class="bi bi-layers text-gray-400"></i> Cold Outreach
+          </a>
+          <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700">
+            <i class="bi bi-calendar text-gray-400"></i> Calendars
+          </a>
+          <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700">
+            <i class="bi bi-journal-text text-gray-400"></i> Reports
+          </a>
+          </nav>
+          </div>
+
+          <div class="p-4 border-t border-gray-100 space-y-2">
+            <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700"><i class="bi bi-question-circle text-gray-400"></i>Support</a>
+            <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-teal-100 hover:text-teal-700"><i class="bi bi-gear text-gray-400"></i>Settings</a>
+            </div>
+          </div>
+
+  <!-- Main Content -->
+    <div class="flex-1 md:ml-56 flex flex-col min-h-screen">
+      <!-- Top Navbar -->
+      <header>
+    
+        <div class="h-16 flex items-center justify-between bg-white border-b border-gray-200 px-6 shadow-sm">
+            <button id="menu-btn" class="md:hidden text-gray-700">
+        <i class="bi bi-list text-2xl"></i>
+      </button>
+        <span class="font-semibold text-gray-800 text-lg">Reports</span>
+        <div class="flex items-center space-x-4">
+          <i class="bi bi-translate text-gray-600 hover:text-teal-500"></i>
+          <i class="bi bi-brightness-high text-gray-600 hover:text-teal-500"></i>
+          <i class="bi bi-bell text-gray-600 hover:text-teal-500"></i>
+          <img
+            src="test.jpeg"
+            alt="profile"
+            class="rounded-full w-8 h-8 object-cover"
+          />
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-6">
+    <h6 class="text-left text-lg font-semibold mb-4">Monitor the progress of your project</h6>
+    <div class="flex flex-col lg:flex-row gap-5 items-stretch w-full">
+      <div class="flex-1 w-full bg-white p-4 sm:p-5 rounded shadow relative">
+    <!-- EMAILS HEADER WITH DROPDOWN -->
+<div class="flex items-center justify-between mb-4">
+  <span class="font-bold text-xl">Emails</span>
+
+  <!-- Dropdown (right side) -->
+  <div class="relative inline-block">
+    <button id="dropdownDelayButton"
+      data-dropdown-toggle="dropdownDelay"
+      data-dropdown-delay="1000"
+      data-dropdown-trigger="hover"
+      class="flex items-center border border-gray-300 rounded px-3 py-2 bg-white text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-blue-300"
+      type="button">
+      This Week
+      <svg class="w-3 h-3 ml-2 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="m1 1 4 4 4-4" />
+      </svg>
+    </button>
+
+    <!-- Dropdown menu -->
+    <div id="dropdownDelay"
+      class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44">
+      <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownDelayButton">
+        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Last Week</a></li>
+        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Settings</a></li>
+        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Earnings</a></li>
+        <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Sign out</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+        <div class="flex items-center gap-4 mt-6">
+          <div class="flex items-center gap-2">
+            <h5 class="font bold text-gray-800 text-lg">49%</h5>
+            <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded flex items-center gap-1">
+              <i class="bi bi-arrow-up-right"></i> 24%
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <h5 class="font bold text-gray-800 text-lg">30%</h5>
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded flex items-center gap-1">
+              <i class="bi bi-arrow-down-right"></i> 10%
+            </span>
+          </div>
+        </div>
+        <div class="mt-2 h-[300px]">
+          <canvas id="stackedChartID"></canvas>
+        </div>
+        <!--bottom stats-->
+        <div class="flex flex-wrap justify-start gap-x-8 gap-y-1 mt-2">
+          <div class="flex flex-col items-start">
+            <span class="font-bold text-lg text-gray-800">4578</span>
+            <span class="text-gray-600 text-sm">Email Sent</span>
+          </div>
+          <div class="flex flex-col items-start">
+            <span class="font-bold text-lg text-gray-800">10%</span>
+            <span class="text-gray-600 text-sm">Bounces</span>
+          </div>
+          <div class="flex flex-col items-start">
+            <span class="font-bold text-lg text-gray-800">5%</span>
+            <span class="text-gray-600 text-sm">Unsubscribe</span>
+          </div>
+          <div class="flex flex-col items-start">
+            <span class="font-bold text-lg text-gray-800">1%</span>
+            <span class="text-gray-600 text-sm">Compliance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales graph box -->
+      <div class="flex-1 w-full bg-white p-4 sm:p-5 rounded shadow">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-bold text-xl flex items-center gap-1">
+            <i class="bi bi-currency-dollar"></i>Sales
+          </span>
+           <!-- Dropdown (right side) -->
+  <div class="relative inline-block">
+    <button
+      id="dropdownSalesButton"
+      data-dropdown-toggle="dropdownSales"
+      data-dropdown-delay="1000"
+      data-dropdown-trigger="hover"
+      class="flex items-center border border-gray-300 rounded px-3 py-2 bg-white text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-blue-300"
+      type="button"
+    >
+      This Week
+      <svg
+        class="w-3 h-3 ml-2 text-gray-500"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 10 6"
+      >
+        <path
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="m1 1 4 4 4-4"
+        />
+      </svg>
+    </button>
+
+    <!-- Dropdown menu -->
+    <div
+      id="dropdownSales"
+      class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44"
+    >
+      <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownSalesButton">
+        <li>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100">Yesterday</a>
+        </li>
+        <li>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100">Last Week</a>
+        </li>
+        <li>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100">Last Month</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+        </div>
+
+        <hr class="my-2 border-gray-200" />
+
+        <!-- Doughnut + legend -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-3">
+<div class="w-36 h-36 flex items-center justify-center">
+            <canvas id="doughnutChartID"></canvas>
+          </div>
+
+          <!-- Changed w-36 to w-48 and p1-2 to pl-2 for better layout -->
+          <div class="bg-gray-100 w-48 rounded shadow p-2 flex flex-col gap-2 text-sm">
+            <h5 class="font-bold pl-2">
+              <i class="bi bi-currency-dollar"></i>4578,8123
+            </h5>
+            <div class="flex items-center gap-2 pl-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+              <span>Expense Increase</span>
+            </div>
+            <hr class="border-gray-300" />
+            <h5 class="font-bold pl-2">30%</h5>
+            <div class="flex items-center gap-2 pl-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+              <span>Expense Increase</span>
+            </div>
+            <hr class="border-gray-300" />
+            <h5 class="font-bold pl-2">30%</h5>
+            <div class="flex items-center gap-2 pl-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
+              <span>Expense Increase</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deals progress -->
+<div class="flex flex-col gap-2 mt-2">
+          <!-- 1st deal -->
+          <div>
+            <div>
+              <span class="font-bold text-lg block">50</span>
+              <div class="flex justify-between items-center -mt-1">
+                <span class="text-gray-600 text-sm">Deals Added</span>
+                <span class="text-gray-600 text-sm ml-6">60% of your goals</span>
+              </div>
+            </div>
+            <div class="w-full bg-gray-200 h-2 rounded mt-1">
+              <div class="bg-teal-500 h-2 rounded" style="width:60%"></div>
+            </div>
+          </div>
+
+          <!-- 2nd deal -->
+          <div>
+            <div>
+              <span class="font-bold text-lg block">30</span>
+              <div class="flex justify-between items-center -mt-1">
+                <span class="text-gray-600 text-sm">Deals Won</span>
+                <span class="text-gray-600 text-sm ml-6">40% of your goals</span>
+              </div>
+            </div>
+            <div class="w-full bg-gray-200 h-2 rounded mt-1">
+              <div class="bg-yellow-500 h-2 rounded" style="width:40%"></div>
+            </div>
+          </div>
+
+          <!-- 3rd deal -->
+          <div>
+            <div>
+              <span class="font-bold text-lg block">10</span>
+              <div class="flex justify-between items-center -mt-1">
+                <span class="text-gray-600 text-sm">Deals Lost</span>
+                <span class="text-gray-600 text-sm ml-6">20% of your goals</span>
+              </div>
+            </div>
+            <div class="w-full bg-gray-200 h-2 rounded mt-1">
+              <div class="bg-gray-500 h-2 rounded" style="width:20%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div>
+<hr class="h-px my-8 bg-gray-300 border-0 dark:bg-gray-800">
+    </div>
+
+    <!--TABLE-->
+    <div class="flex items-center justify-between gap-4">
+      <form class="w-full max-w-xs">
+        <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white ">Search</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+            </svg>
+          </div>
+          <input type="search" id="default-search" class="block w-full h-9 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-teal-500 focus:border-teal-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-teal-500 dark:focus:border-teal-500" placeholder="Searching..." required />
+    </div>
+     </form>
+
+     <div class="flex flex-wrap items-center justify-end gap-x-2">
+
+     <span class="text-sm font-medium text-gray-700">Sort by</span>
+
+      <!-- Dropdown (right side) -->
+  <div class="flex items-center gap-2"> 
+    <button
+      id="dropdownSortButton"
+      data-dropdown-toggle="dropdownSort"
+      data-dropdown-delay="1000"
+      data-dropdown-trigger="hover"
+      class="flex items-center border border-gray-300 rounded px-3 py-2 bg-white text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-blue-300 min-w-[120px]"
+      type="button"
+    >
+      Time Entry
+      <svg
+        class="w-3 h-3 ml-2 text-gray-500"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 10 6"
+      >
+        <path
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="m1 1 4 4 4-4"
+        />
+      </svg>
+    </button>
+
+    <!-- Dropdown menu -->
+    <div
+      id="dropdownSort"
+      class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44"
+    >
+      <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownSort">
+        <li>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100">Yesterday</a>
+        </li>
+        <li>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100">Last Week</a>
+        </li>
+        <li>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100">Last Month</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!--Show Amount-->
+   <div class="flex items-center gap-2"> 
+    <button
+      id="dropdownShowButton"
+      data-dropdown-toggle="dropdownShowA"
+      data-dropdown-delay="1000"
+      data-dropdown-trigger="hover"
+      class="flex items-center border border-gray-300 rounded px-3 py-2 bg-white text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-blue-300 min-w-[120px]"
+      type="button"
+    >
+    Show Amount 
+    <svg class="w-3 h-3 ml-2 text-gray-500"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 10 6"
+    >
+
+    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+
+  </svg>
+  </button>
+
+  <!-- Dropdown menu -->
+  <div
+    id="dropdownShowA"
+    class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44"
+  >
+    <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownShowA">
+      <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Less than $100</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">More than $100</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Less than $50</a></li>
+    </ul>
+
+  </div>
+</div>
+    </div>
+    </div>
+
+    <div class="overflow-x-auto mt-6 bg-white rounded shadow p-4">
+  <table class="min-w-full table-auto ">
+    <thead class="border-b border-gray-300">
+      <tr>
+        <th class="px-4 py-2 text-left text-sm font-normal text-gray-700">PRODUCTS</th>
+        <th class="px-4 py-2 text-left text-sm font-normal text-gray-700">DURATION</th>
+        <th class="px-4 py-2 text-left text-sm font-normal text-gray-700">AMOUNT</th>
+        <th class="px-4 py-2 text-left text-sm font-normal text-gray-700">% PERCENTAGE</th>
+        <th class="px-4 py-2 text-center font-normal text-gray-700">
+          <i class="bi bi-three-dots-vertical"></i>
+
+        </th>
+      </tr>
+    </thead>
+<tbody class="divide-y divide-gray-300 border-b border-gray-300">
+    <tr class="hover:bg-gray-200">
+          <td class="py-2 pl-4">Designing brand identity</td>
+          <td class="py-2 pl-4">03:44:00</td>
+          <td class="py-2 pl-4">$150</td>
+          <td class="py-2 pl-4">
+            <div class="flex items-center gap-2">
+              <canvas id="chart1" width="30" height="30"></canvas>
+              <span class="font-medium">66%</span>
+            </div>
+          </td>
+          <td class="px-4 py-2 text-center"><i class="bi bi-three-dots-vertical"></i></td>
+          </tr>
+
+          <tr class="hover:bg-gray-200">
+          <td class="px-4 py-2 whitespace-nowrap">Branding</td>
+          <td class="px-4 py-2 whitespace-nowrap">01:23:00</td>
+          <td class="px-4 py-2 whitespace-nowrap">$111</td>
+          <td class="px-4 py-2">
+            <div class="flex items-center gap-2">
+              <canvas id="chart2" width="30" height="30"></canvas>
+              <span style="font-weight: 500;">43%</span>
+            </div>
+          </td>
+          <td class="px-4 py-2 text-center"><i class="bi bi-three-dots-vertical"></i></td>
+          </tr>
+
+          <tr class="hover:bg-gray-200">
+          <td class="px-4 py-2 whitespace-nowrap">Development</td>
+          <td class="px-4 py-2 whitespace-nowrap">03:34:00</td>
+          <td class="px-4 py-2 whitespace-nowrap">$212</td>
+          <td class="px-4 py-2">
+            <div class="flex items-center gap-2">
+              <canvas id="chart3" width="30" height="30"></canvas>
+              <span style="font-weight: 500;">66%</span>
+            </div>
+          </td>
+          <td class="px-4 py-2 text-center"><i class="bi bi-three-dots-vertical"></i></td>
+          </tr>
+
+
+          <tr class="hover:bg-gray-200">
+          <td class="px-4 py-2 whitespace-nowrap">Marketing</td>
+          <td class="px-4 py-2 whitespace-nowrap">03:22:00</td>
+          <td class="px-4 py-2 whitespace-nowrap">$90</td>
+          <td class="px-4 py-2">
+            <div class="flex items-center gap-2">
+              <canvas id="chart4" width="30" height="30"></canvas>
+              <span style="font-weight: 500;">21%</span>
+            </div>
+          </td>
+          <td class="px-4 py-2 text-center"><i class="bi bi-three-dots-vertical"></i></td>
+          </tr>
+
+           <tr class="hover:bg-gray-200">
+          <td class="px-4 py-2 whitespace-nowrap">Product researching</td>
+          <td class="px-4 py-2 whitespace-nowrap">05:11:00</td>
+          <td class="px-4 py-2 whitespace-nowrap">$220</td>
+          <td class="px-4 py-2">
+            <div class="flex items-center gap-2">
+              <canvas id="chart5" width="30" height="30"></canvas>
+              <span style="font-weight: 500;">66%</span>
+            </div>
+          </td>
+          <td class="px-4 py-2 text-center"><i class="bi bi-three-dots-vertical"></i></td>
+          </tr>
+
+
+          <tr class="hover:bg-gray-200">
+          <td class="px-4 py-2 whitespace-nowrap">Product identity</td>
+          <td class="px-4 py-2 whitespace-nowrap">03:44:00</td>
+          <td class="px-4 py-2 whitespace-nowrap">$340</td>
+          <td class="px-4 py-2">
+            <div class="flex items-center gap-2">
+              <canvas id="chart6" width="30" height="30"></canvas>
+              <span style="font-weight: 500;">54%</span>
+            </div>
+          </td>
+          <td class="px-4 py-2 text-center"><i class="bi bi-three-dots-vertical"></i></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+    </div>
+
+
+    <!--GRAPHS-->
+    <script>
+      // Get the drawing context on the canvas
+      const ctx = document.getElementById("stackedChartID");
+
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+          datasets: [{
+            label: "Avg.Open Rate",
+            backgroundColor: "rgba(15, 181, 167)",
+            hoverBackgroundColor: "rgba(15, 181, 167,0.4)",
+            data: [1700, 2100, 2700, 3600, 2850, 3180, 3000],
+            stack: "Stack 0",
+            categoryPercentage: 0.6,
+            barPercentage: 0.8,
+          }, {
+            label: "Avg.Click Rate",
+            backgroundColor: "rgba(241, 213, 76)",
+            hoverBackgroundColor: "rgba(241, 213, 76,0.4)",
+            data: [1300, 1900, 1980, 3010, 2200, 2400, 2300],
+            stack: "Stack 1",
+            categoryPercentage: 0.6, // controls spacing between groups
+            barPercentage: 0.8, //controls width
+          }, ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top", // Legend at top
+              align: "start", // Align to the left
+              labels: {
+                usePointStyle: true,
+                pointStyle: "circle", // Use circle shape
+                boxWidth: 10, // size of circle
+                boxHeight: 10,
+                padding: 15, // space between items
+                color: "#333",
+                font: {
+                  size: 12,
+                  weight: "500",
+                },
+              },
+            },
+          },
+          layout: {
+            padding: 10,
+          },
+        },
+      });
+
+      // Call the doughnut chart using your provided code, with the addition of labels
+      const ctx2 = document.getElementById("doughnutChartID").getContext("2d");
+      const myChart2 = new Chart(ctx2, {
+        type: "doughnut",
+        data: {
+          // Add labels for tooltips
+          labels: ["Sales", "Bounces", "Unsubscribe"],
+          datasets: [{
+            data: [50, 30, 20],
+            backgroundColor: [
+              "rgba(15, 181, 167)",
+              "rgba(241, 213, 76)",
+              "rgb(209, 209, 209)",
+            ],
+          }, ],
+        },
+        options: {
+          responsive: true,
+          cutout: "70%",
+          plugins: {
+            legend: {
+              display: false,
+            },
+          },
+        },
+      });
+    </script>
+
+     <script>
+      function createMiniDoughnutChart(id, percent, color) {
+      const ctx = document.getElementById(id).getContext('2d');
+      new Chart(ctx, {
+         type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [percent, 100-percent],
+          backgroundColor: [color, '#d4d4d4'],
+          borderWidth: 0
+        }],
+      },
+      options: {
+        responsive: false,
+        cutout: "70%",
+        plugins: {
+          legend: {display: false},
+          tooltip: {enabled: false}
+        },
+            },
+      });
+    }
+
+    createMiniDoughnutChart("chart1", 66, "#0fb5a7");
+    createMiniDoughnutChart("chart2", 42, "#590a6f");
+    createMiniDoughnutChart("chart3", 66, "#f7e139");
+    createMiniDoughnutChart("chart4", 21, "#af0633");
+    createMiniDoughnutChart("chart5", 66, "#0fb5a7");
+    createMiniDoughnutChart("chart6", 66, "#062baf");
+    </script>
+
+    <script>
+  const menuBtn = document.getElementById('menu-btn');
+  const sidebar = document.getElementById('sidebar');
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+  });
+
+  // Auto-show sidebar again on larger screens
+ window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      sidebar.classList.remove('-translate-x-full');
+    }
+  });
+</script>
+
+<script>
+  const closebtn = document.getElementById('sidebar-close-btn');
+  
+  closeBtn.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full');
+  });
+
+  //auto shoe sidebar on larger screens
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      sidebar.classList.remove('-translate-x-full');
+    }
+  });
+</script>
+
+</body>
+</html>
